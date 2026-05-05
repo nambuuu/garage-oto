@@ -1,0 +1,11 @@
+Options -Indexes
+# Chuyển hướng thư mục gốc về hệ thống garage
+RewriteEngine On
+RewriteBase /garage-system/
+
+# Chặn truy cập trực tiếp vào thư mục config
+RewriteRule ^config/ - [F,L]
+
+# Cho phép truy cập tài nguyên tĩnh
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
